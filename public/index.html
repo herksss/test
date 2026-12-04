@@ -6,228 +6,271 @@
   <title>우리산업개발 | 토목 · 건축 · 플랜트 전문 건설기업</title>
   <meta name="description" content="우리산업개발은 토목·건축·플랜트 분야에서 안전과 품질을 최우선으로 시공하는 종합 건설기업입니다.">
   <meta property="og:title" content="우리산업개발">
-  <meta property="og:description" content="신뢰로 짓고, 기술로 완성합니다. 토목 · 건축 · 플랜트 전문 건설기업">
+  <meta property="og:description" content="짓는다, 오래도록. 토목 · 건축 · 플랜트 전문 건설기업">
   <meta property="og:image" content="/img/hero.svg">
-  <meta name="theme-color" content="#0b1a33">
+  <meta name="theme-color" content="#111111">
   <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
-  <link rel="preload" href="/img/hero.svg" as="image">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-  <!-- Header -->
+  <div class="gridlines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="cursor" aria-hidden="true"><span class="cursor__x"></span><span class="cursor__y"></span><em class="cursor__label">X 0000 · Y 0000</em></div>
+
+  <!-- Top bar + header -->
   <header class="header" id="top">
-    <div class="container header__inner">
-      <a href="#top" class="logo" aria-label="우리산업개발 홈">
-        <img src="/img/logo.svg" alt="" width="40" height="40">
-        <span class="logo__text"><strong>우리산업개발</strong><small>WOORI INDUSTRIAL DEV.</small></span>
+    <div class="topbar mono">
+      <span><b class="live"></b>전 현장 가동 중</span>
+      <span class="hide-sm">37.5665° N · 126.9780° E</span>
+      <span>KST <time id="clock">--:--:--</time></span>
+    </div>
+    <div class="header__main">
+      <a href="#top" class="brand" aria-label="우리산업개발 홈">
+        <img src="/img/logo.svg" alt="" width="34" height="34">
+        <span><strong>우리산업개발</strong><small class="mono">WOORI IND. DEV.</small></span>
       </a>
       <nav class="nav" id="nav" aria-label="주요 메뉴">
-        <a href="#about">회사소개</a>
-        <a href="#business">사업분야</a>
-        <a href="#process">시공절차</a>
-        <a href="#projects">시공실적</a>
-        <a href="#history">연혁</a>
-        <a href="#contact" class="nav__cta">견적문의</a>
+        <a href="#about"><i class="mono">01</i>회사소개</a>
+        <a href="#business"><i class="mono">02</i>사업분야</a>
+        <a href="#process"><i class="mono">03</i>공정관리</a>
+        <a href="#projects"><i class="mono">04</i>시공실적</a>
+        <a href="#history"><i class="mono">05</i>연혁</a>
+        <a href="#contact" class="nav__cta">작업 의뢰 →</a>
       </nav>
-      <button class="burger" id="burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+      <button class="burger" id="burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
     </div>
   </header>
 
-  <!-- Hero -->
-  <section class="hero">
-    <div class="hero__bg" style="background-image:url('/img/hero.svg')"></div>
-    <div class="hero__shade"></div>
-    <div class="container hero__content">
-      <p class="eyebrow reveal">Civil · Architecture · Plant</p>
-      <h1 class="hero__title reveal">신뢰로 짓고,<br><em>기술로 완성합니다</em></h1>
-      <p class="hero__lead reveal">우리산업개발은 토목·건축·플랜트 전 분야에서<br class="pc">안전과 품질을 최우선으로 내일의 기반을 세웁니다.</p>
-      <div class="hero__btns reveal">
-        <a href="#business" class="btn btn--primary">사업분야 보기</a>
-        <a href="#contact" class="btn btn--ghost">견적 문의하기</a>
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero__meta mono">
+        <span>DWG. NO. WR-A001</span><span>SCALE 1 : 1</span><span>REV. 2026</span>
       </div>
-    </div>
-    <a href="#stats" class="scroll" aria-label="아래로 스크롤"><span></span></a>
-  </section>
-
-  <!-- Stats -->
-  <section class="stats" id="stats">
-    <div class="container stats__grid">
-      <div class="stat reveal"><strong data-count="25">0</strong><span>년</span><p>업력</p></div>
-      <div class="stat reveal"><strong data-count="480">0</strong><span>+</span><p>누적 시공 실적</p></div>
-      <div class="stat reveal"><strong data-count="120">0</strong><span>+</span><p>협력 파트너사</p></div>
-      <div class="stat reveal"><strong data-count="3650">0</strong><span>일</span><p>연속 무재해</p></div>
-    </div>
-  </section>
-
-  <!-- About -->
-  <section class="section about" id="about">
-    <div class="container about__grid">
-      <div class="about__visual reveal">
-        <div class="about__img" style="background-image:url('/img/building.svg')"></div>
-        <div class="about__badge"><strong>ISO</strong><span>9001 · 14001 · 45001<br>통합경영시스템</span></div>
-      </div>
-      <div class="about__text">
-        <p class="eyebrow reveal">About Us</p>
-        <h2 class="section__title reveal">현장에서 증명하는<br>믿을 수 있는 건설 파트너</h2>
-        <p class="reveal">우리산업개발은 설립 이래 도로·교량·단지조성 등 국가 기반시설부터 공장·물류센터·근린생활시설, 그리고 산업 플랜트에 이르기까지 다양한 현장에서 기술력과 책임감을 쌓아왔습니다.</p>
-        <p class="reveal">설계 검토부터 준공 후 유지관리까지 전 과정을 직접 책임지는 원스톱 시공 체계로, 고객의 시간과 비용을 아끼고 오래가는 결과물을 약속합니다.</p>
-        <ul class="values">
-          <li class="reveal"><i>01</i><div><h3>안전 제일</h3><p>모든 공정에 앞서 안전을 설계합니다.</p></div></li>
-          <li class="reveal"><i>02</i><div><h3>품질 책임</h3><p>기준 이상의 시공 품질을 고집합니다.</p></div></li>
-          <li class="reveal"><i>03</i><div><h3>약속 준수</h3><p>공기와 예산, 한 번 한 약속은 지킵니다.</p></div></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- Business -->
-  <section class="section business" id="business">
-    <div class="container">
-      <div class="section__head">
-        <p class="eyebrow reveal">Business Area</p>
-        <h2 class="section__title reveal">사업분야</h2>
-        <p class="section__desc reveal">기반시설부터 산업설비까지, 건설의 모든 단계를 아우릅니다.</p>
-      </div>
-      <div class="biz">
-        <article class="biz__card reveal">
-          <div class="biz__img" style="background-image:url('/img/civil.svg')"></div>
-          <div class="biz__body">
-            <span class="biz__no">01</span>
-            <h3>토목공사</h3>
-            <p>도로·교량·하천·택지 및 산업단지 조성 등 지역의 기반을 만드는 공공·민간 토목공사를 수행합니다.</p>
-            <ul><li>도로 · 교량</li><li>단지 조성</li><li>상하수도 · 하천</li></ul>
-          </div>
-        </article>
-        <article class="biz__card reveal">
-          <div class="biz__img" style="background-image:url('/img/building.svg')"></div>
-          <div class="biz__body">
-            <span class="biz__no">02</span>
-            <h3>건축공사</h3>
-            <p>공장·물류센터·업무시설·근린생활시설까지, 용도에 최적화된 공간을 정밀하게 시공합니다.</p>
-            <ul><li>공장 · 물류센터</li><li>업무 · 상업시설</li><li>리모델링</li></ul>
-          </div>
-        </article>
-        <article class="biz__card reveal">
-          <div class="biz__img" style="background-image:url('/img/plant.svg')"></div>
-          <div class="biz__body">
-            <span class="biz__no">03</span>
-            <h3>플랜트</h3>
-            <p>산업설비·배관·철골 구조물의 설치부터 정기 유지보수까지 플랜트 전 생애주기를 지원합니다.</p>
-            <ul><li>산업설비 설치</li><li>배관 · 철골</li><li>유지보수</li></ul>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Process -->
-  <section class="section process" id="process">
-    <div class="container">
-      <div class="section__head">
-        <p class="eyebrow reveal">Process</p>
-        <h2 class="section__title reveal">체계적인 시공 절차</h2>
-        <p class="section__desc reveal">상담부터 사후관리까지 투명하게 진행합니다.</p>
-      </div>
-      <ol class="steps">
-        <li class="reveal"><span>STEP 01</span><h3>상담 · 현장조사</h3><p>요구사항 파악과 현장 여건 확인</p></li>
-        <li class="reveal"><span>STEP 02</span><h3>설계 검토 · 견적</h3><p>도면 검토, 최적 공법 및 견적 제안</p></li>
-        <li class="reveal"><span>STEP 03</span><h3>시공 계획</h3><p>공정 · 안전 · 품질 관리계획 수립</p></li>
-        <li class="reveal"><span>STEP 04</span><h3>시공 · 감리</h3><p>공정별 품질 점검과 정기 보고</p></li>
-        <li class="reveal"><span>STEP 05</span><h3>준공 · 사후관리</h3><p>하자보수와 유지관리까지 책임</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- Projects -->
-  <section class="section projects" id="projects">
-    <div class="container">
-      <div class="section__head">
-        <p class="eyebrow reveal">Projects</p>
-        <h2 class="section__title reveal">주요 시공실적</h2>
-      </div>
-      <div class="filters reveal" role="tablist" aria-label="실적 분류">
-        <button class="is-active" data-filter="all">전체</button>
-        <button data-filter="civil">토목</button>
-        <button data-filter="build">건축</button>
-        <button data-filter="plant">플랜트</button>
-      </div>
-      <div class="pj">
-        <figure class="pj__item reveal" data-cat="civil"><div class="pj__img" style="background-image:url('/img/civil.svg')"></div><figcaption><span>토목</span><h3>OO지구 연결도로 및 교량 공사</h3><p>2025 · 경기도</p></figcaption></figure>
-        <figure class="pj__item reveal" data-cat="build"><div class="pj__img" style="background-image:url('/img/building.svg')"></div><figcaption><span>건축</span><h3>OO 스마트 물류센터 신축</h3><p>2025 · 충청남도</p></figcaption></figure>
-        <figure class="pj__item reveal" data-cat="plant"><div class="pj__img" style="background-image:url('/img/plant.svg')"></div><figcaption><span>플랜트</span><h3>OO화학 공정설비 증설</h3><p>2024 · 울산광역시</p></figcaption></figure>
-        <figure class="pj__item reveal" data-cat="civil"><div class="pj__img pj__img--alt" style="background-image:url('/img/hero.svg')"></div><figcaption><span>토목</span><h3>OO 일반산업단지 부지 조성</h3><p>2024 · 경상북도</p></figcaption></figure>
-        <figure class="pj__item reveal" data-cat="build"><div class="pj__img pj__img--alt" style="background-image:url('/img/building.svg')"></div><figcaption><span>건축</span><h3>OO 제조공장 신축공사</h3><p>2023 · 경기도</p></figcaption></figure>
-        <figure class="pj__item reveal" data-cat="plant"><div class="pj__img pj__img--alt" style="background-image:url('/img/plant.svg')"></div><figcaption><span>플랜트</span><h3>OO에너지 배관 교체공사</h3><p>2023 · 전라남도</p></figcaption></figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- History -->
-  <section class="section history" id="history">
-    <div class="container">
-      <div class="section__head">
-        <p class="eyebrow reveal">History</p>
-        <h2 class="section__title reveal">걸어온 길</h2>
-      </div>
-      <ul class="timeline">
-        <li class="reveal"><b>2026</b><p>스마트 건설기술(BIM · 드론 측량) 전 현장 도입</p></li>
-        <li class="reveal"><b>2020</b><p>플랜트 사업부 신설 · 산업설비 유지보수 사업 확대</p></li>
-        <li class="reveal"><b>2015</b><p>ISO 9001 · 14001 · 45001 통합경영시스템 인증</p></li>
-        <li class="reveal"><b>2008</b><p>건축공사업 면허 취득 · 공장 및 물류시설 시공 개시</p></li>
-        <li class="reveal"><b>2001</b><p>우리산업개발 설립 · 토목공사업 면허 취득</p></li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- CTA -->
-  <section class="cta">
-    <div class="container cta__inner">
-      <h2 class="reveal">새로운 프로젝트를 계획하고 계신가요?</h2>
-      <p class="reveal">현장 조사부터 견적까지, 전문 엔지니어가 빠르게 답변드립니다.</p>
-      <a href="#contact" class="btn btn--primary reveal">무료 견적 상담 신청</a>
-    </div>
-  </section>
-
-  <!-- Contact -->
-  <section class="section contact" id="contact">
-    <div class="container contact__grid">
-      <div>
-        <p class="eyebrow reveal">Contact</p>
-        <h2 class="section__title reveal">문의하기</h2>
-        <p class="reveal">궁금하신 점을 남겨주시면 담당자가 영업일 기준 1일 이내에 연락드립니다.</p>
-        <dl class="info">
-          <div class="reveal"><dt>대표전화</dt><dd><a href="tel:000-0000-0000">000-0000-0000</a></dd></div>
-          <div class="reveal"><dt>이메일</dt><dd><a href="mailto:info@example.com">info@example.com</a></dd></div>
-          <div class="reveal"><dt>주소</dt><dd>(우편번호) 주소를 입력해 주세요</dd></div>
-          <div class="reveal"><dt>업무시간</dt><dd>평일 09:00 – 18:00 (주말·공휴일 휴무)</dd></div>
-        </dl>
-      </div>
-      <form class="form reveal" id="form" novalidate>
-        <div class="form__row">
-          <label>성함 / 회사명<input name="name" required autocomplete="name"></label>
-          <label>연락처<input name="phone" type="tel" required autocomplete="tel"></label>
+      <h1 class="hero__title">
+        <span class="line"><span>짓는다,</span></span>
+        <span class="line"><span>오래도록<b>.</b></span></span>
+      </h1>
+      <div class="hero__row">
+        <p class="hero__lead">도로와 교량, 공장과 물류센터, 그리고 산업 플랜트까지.<br>우리산업개발은 <mark>안전을 먼저 설계하고</mark> 기준보다 단단하게 시공합니다.</p>
+        <div class="hero__actions">
+          <a href="#contact" class="btn btn--ink">견적 의뢰서 작성 <span>→</span></a>
+          <a href="#business" class="btn btn--line">사업분야</a>
         </div>
-        <label>문의 분야
-          <select name="type"><option>토목공사</option><option>건축공사</option><option>플랜트</option><option>기타</option></select>
-        </label>
-        <label>문의 내용<textarea name="message" rows="5" required placeholder="공사 위치, 규모, 희망 일정 등을 적어주세요."></textarea></label>
-        <label class="form__agree"><input type="checkbox" name="agree" required> 개인정보 수집 및 이용에 동의합니다.</label>
-        <button class="btn btn--primary btn--block" type="submit">문의 보내기</button>
-        <p class="form__msg" id="formMsg" role="status"></p>
-      </form>
+      </div>
+      <figure class="frame hero__frame">
+        <span class="crop crop--tl"></span><span class="crop crop--tr"></span><span class="crop crop--bl"></span><span class="crop crop--br"></span>
+        <div class="dim dim--top mono"><span>W 1,920</span></div>
+        <div class="dim dim--side mono"><span>H 1,080</span></div>
+        <div class="hero__img"><div style="background-image:url('/img/hero.svg')"></div></div>
+        <figcaption class="mono">FIG. 01 — 도심 복합시설 신축 현장 · 골조 공정 72%</figcaption>
+        <div class="tag mono">SITE<br><b>25-014</b></div>
+      </figure>
+      <p class="hero__vertical mono">SINCE 2001 — CIVIL / ARCHITECTURE / PLANT</p>
+    </section>
+
+    <!-- Ticker -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <span>토목공사</span><span>건축공사</span><span>플랜트</span><span>연속 무재해 3,650일</span><span>ISO 9001 · 14001 · 45001</span><span>설계부터 사후관리까지</span>
+        <span>토목공사</span><span>건축공사</span><span>플랜트</span><span>연속 무재해 3,650일</span><span>ISO 9001 · 14001 · 45001</span><span>설계부터 사후관리까지</span>
+      </div>
     </div>
-  </section>
+
+    <!-- Stats as spec table -->
+    <section class="spec" id="stats">
+      <div class="spec__cell"><p class="mono">A — 업력</p><strong><span data-count="25">0</span><small>년</small></strong></div>
+      <div class="spec__cell"><p class="mono">B — 누적 시공</p><strong><span data-count="480">0</span><small>건+</small></strong></div>
+      <div class="spec__cell"><p class="mono">C — 협력사</p><strong><span data-count="120">0</span><small>개사</small></strong></div>
+      <div class="spec__cell spec__cell--hi"><p class="mono">D — 연속 무재해</p><strong><span data-count="3650">0</span><small>일</small></strong></div>
+    </section>
+
+    <!-- About -->
+    <section class="sec about" id="about">
+      <header class="sec__head">
+        <span class="sec__no mono">§ 01</span>
+        <h2 class="sec__title reveal">회사소개</h2>
+        <span class="sec__en mono">ABOUT</span>
+      </header>
+      <div class="about__grid">
+        <blockquote class="about__quote reveal">“현장은 거짓말을 하지 않습니다.<br>그래서 우리는 <u>보이지 않는 곳</u>부터 정직하게 짓습니다.”</blockquote>
+        <div class="about__body">
+          <p class="reveal">우리산업개발은 설립 이래 도로·교량·단지조성 등 기반시설부터 공장·물류센터·근린생활시설, 그리고 산업 플랜트에 이르기까지 다양한 현장에서 기술력과 책임감을 쌓아왔습니다.</p>
+          <p class="reveal">설계 검토부터 준공 후 유지관리까지 전 과정을 직접 책임지는 원스톱 시공 체계로, 고객의 시간과 비용을 아끼고 오래가는 결과물을 약속합니다.</p>
+          <ol class="principles">
+            <li class="reveal"><span class="mono">P-01</span><b>안전 제일</b><em>모든 공정에 앞서 안전을 설계합니다.</em></li>
+            <li class="reveal"><span class="mono">P-02</span><b>품질 책임</b><em>기준 이상의 시공 품질을 고집합니다.</em></li>
+            <li class="reveal"><span class="mono">P-03</span><b>약속 준수</b><em>공기와 예산, 한 번 한 약속은 지킵니다.</em></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Business: expanding rows -->
+    <section class="sec business" id="business">
+      <header class="sec__head">
+        <span class="sec__no mono">§ 02</span>
+        <h2 class="sec__title reveal">사업분야</h2>
+        <span class="sec__en mono">BUSINESS</span>
+      </header>
+      <div class="rows">
+        <article class="row is-open">
+          <button class="row__head" aria-expanded="true">
+            <span class="row__no mono">02.1</span><h3>토목공사</h3><span class="row__en mono">CIVIL ENGINEERING</span><span class="row__icon"></span>
+          </button>
+          <div class="row__body"><div class="row__inner">
+            <div class="row__img" style="background-image:url('/img/civil.svg')"></div>
+            <div class="row__text">
+              <p>도로·교량·하천·택지 및 산업단지 조성 등 지역의 기반을 만드는 공공·민간 토목공사를 수행합니다.</p>
+              <dl class="mono"><div><dt>주요 공종</dt><dd>도로 · 교량 · 단지조성 · 상하수도 · 하천</dd></div><div><dt>발주처</dt><dd>공공기관 · 지자체 · 민간 개발사</dd></div></dl>
+            </div>
+          </div></div>
+        </article>
+        <article class="row">
+          <button class="row__head" aria-expanded="false">
+            <span class="row__no mono">02.2</span><h3>건축공사</h3><span class="row__en mono">ARCHITECTURE</span><span class="row__icon"></span>
+          </button>
+          <div class="row__body"><div class="row__inner">
+            <div class="row__img" style="background-image:url('/img/building.svg')"></div>
+            <div class="row__text">
+              <p>공장·물류센터·업무시설·근린생활시설까지, 용도에 최적화된 공간을 정밀하게 시공합니다.</p>
+              <dl class="mono"><div><dt>주요 공종</dt><dd>공장 · 물류센터 · 업무/상업시설 · 리모델링</dd></div><div><dt>구조</dt><dd>철골 · 철근콘크리트 · PC</dd></div></dl>
+            </div>
+          </div></div>
+        </article>
+        <article class="row">
+          <button class="row__head" aria-expanded="false">
+            <span class="row__no mono">02.3</span><h3>플랜트</h3><span class="row__en mono">INDUSTRIAL PLANT</span><span class="row__icon"></span>
+          </button>
+          <div class="row__body"><div class="row__inner">
+            <div class="row__img" style="background-image:url('/img/plant.svg')"></div>
+            <div class="row__text">
+              <p>산업설비·배관·철골 구조물의 설치부터 정기 유지보수까지 플랜트 전 생애주기를 지원합니다.</p>
+              <dl class="mono"><div><dt>주요 공종</dt><dd>산업설비 설치 · 배관 · 철골 구조물</dd></div><div><dt>운영 지원</dt><dd>정기 점검 · 셧다운 정비 · 유지보수</dd></div></dl>
+            </div>
+          </div></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Process: Gantt chart -->
+    <section class="sec process" id="process">
+      <header class="sec__head">
+        <span class="sec__no mono">§ 03</span>
+        <h2 class="sec__title reveal">공정관리</h2>
+        <span class="sec__en mono">SCHEDULE</span>
+      </header>
+      <p class="sec__lead reveal">모든 프로젝트는 하나의 공정표로 관리됩니다. 고객은 매 단계의 진행 상황을 투명하게 보고받습니다.</p>
+      <div class="gantt" id="gantt">
+        <div class="gantt__scale mono"><span></span><span>W1</span><span>W2</span><span>W3</span><span>W4</span><span>W5</span><span>W6</span><span>W7</span><span>W8</span><span>W9</span><span>W10</span></div>
+        <div class="gantt__row"><div class="gantt__label"><i class="mono">T-01</i>상담 · 현장조사</div><div class="gantt__track"><span class="bar" style="--s:0;--w:1.5">요구사항 · 현장 여건 확인</span></div></div>
+        <div class="gantt__row"><div class="gantt__label"><i class="mono">T-02</i>설계 검토 · 견적</div><div class="gantt__track"><span class="bar" style="--s:1;--w:2">도면 검토 · 최적 공법 제안</span></div></div>
+        <div class="gantt__row"><div class="gantt__label"><i class="mono">T-03</i>시공 계획</div><div class="gantt__track"><span class="bar" style="--s:2.5;--w:1.5">공정 · 안전 · 품질 계획</span></div></div>
+        <div class="gantt__row"><div class="gantt__label"><i class="mono">T-04</i>시공 · 감리</div><div class="gantt__track"><span class="bar bar--hi" style="--s:3.5;--w:5">공정별 품질 점검 · 주간 보고</span></div></div>
+        <div class="gantt__row"><div class="gantt__label"><i class="mono">T-05</i>준공 · 사후관리</div><div class="gantt__track"><span class="bar" style="--s:8.5;--w:1.5">하자보수 · 유지관리</span></div></div>
+        <div class="gantt__today mono" style="--s:6.2"><span>TODAY</span></div>
+      </div>
+    </section>
+
+    <!-- Projects: horizontal strip -->
+    <section class="sec projects" id="projects">
+      <header class="sec__head">
+        <span class="sec__no mono">§ 04</span>
+        <h2 class="sec__title reveal">시공실적</h2>
+        <span class="sec__en mono">PROJECTS</span>
+      </header>
+      <div class="projects__bar">
+        <div class="filters mono" role="tablist" aria-label="실적 분류">
+          <button class="is-active" data-filter="all">ALL<sup>06</sup></button>
+          <button data-filter="civil">토목<sup>02</sup></button>
+          <button data-filter="build">건축<sup>02</sup></button>
+          <button data-filter="plant">플랜트<sup>02</sup></button>
+        </div>
+        <div class="strip__nav">
+          <button class="arrow" data-dir="-1" aria-label="이전">←</button>
+          <button class="arrow" data-dir="1" aria-label="다음">→</button>
+        </div>
+      </div>
+      <div class="strip" id="strip">
+        <figure class="card" data-cat="civil"><div class="card__img" style="background-image:url('/img/civil.svg')"></div><figcaption><span class="mono">PRJ-2501 · 토목</span><h3>OO지구 연결도로 및 교량 공사</h3><dl class="mono"><div><dt>위치</dt><dd>경기도</dd></div><div><dt>준공</dt><dd>2025</dd></div></dl></figcaption></figure>
+        <figure class="card" data-cat="build"><div class="card__img" style="background-image:url('/img/building.svg')"></div><figcaption><span class="mono">PRJ-2502 · 건축</span><h3>OO 스마트 물류센터 신축</h3><dl class="mono"><div><dt>위치</dt><dd>충청남도</dd></div><div><dt>준공</dt><dd>2025</dd></div></dl></figcaption></figure>
+        <figure class="card" data-cat="plant"><div class="card__img" style="background-image:url('/img/plant.svg')"></div><figcaption><span class="mono">PRJ-2401 · 플랜트</span><h3>OO화학 공정설비 증설</h3><dl class="mono"><div><dt>위치</dt><dd>울산광역시</dd></div><div><dt>준공</dt><dd>2024</dd></div></dl></figcaption></figure>
+        <figure class="card" data-cat="civil"><div class="card__img card__img--alt" style="background-image:url('/img/hero.svg')"></div><figcaption><span class="mono">PRJ-2402 · 토목</span><h3>OO 일반산업단지 부지 조성</h3><dl class="mono"><div><dt>위치</dt><dd>경상북도</dd></div><div><dt>준공</dt><dd>2024</dd></div></dl></figcaption></figure>
+        <figure class="card" data-cat="build"><div class="card__img card__img--alt" style="background-image:url('/img/building.svg')"></div><figcaption><span class="mono">PRJ-2301 · 건축</span><h3>OO 제조공장 신축공사</h3><dl class="mono"><div><dt>위치</dt><dd>경기도</dd></div><div><dt>준공</dt><dd>2023</dd></div></dl></figcaption></figure>
+        <figure class="card" data-cat="plant"><div class="card__img card__img--alt" style="background-image:url('/img/plant.svg')"></div><figcaption><span class="mono">PRJ-2302 · 플랜트</span><h3>OO에너지 배관 교체공사</h3><dl class="mono"><div><dt>위치</dt><dd>전라남도</dd></div><div><dt>준공</dt><dd>2023</dd></div></dl></figcaption></figure>
+      </div>
+      <div class="strip__progress"><span id="stripBar"></span></div>
+    </section>
+
+    <!-- History: ruler -->
+    <section class="sec history" id="history">
+      <header class="sec__head">
+        <span class="sec__no mono">§ 05</span>
+        <h2 class="sec__title reveal">연혁</h2>
+        <span class="sec__en mono">HISTORY</span>
+      </header>
+      <ul class="ruler">
+        <li class="reveal"><b>2001</b><p>우리산업개발 설립<br>토목공사업 면허 취득</p></li>
+        <li class="reveal"><b>2008</b><p>건축공사업 면허 취득<br>공장 · 물류시설 시공 개시</p></li>
+        <li class="reveal"><b>2015</b><p>ISO 9001 · 14001 · 45001<br>통합경영시스템 인증</p></li>
+        <li class="reveal"><b>2020</b><p>플랜트 사업부 신설<br>유지보수 사업 확대</p></li>
+        <li class="reveal"><b>2026</b><p>BIM · 드론 측량<br>전 현장 도입</p></li>
+      </ul>
+    </section>
+
+    <!-- Contact: work order -->
+    <section class="contact" id="contact">
+      <div class="hazard" aria-hidden="true"></div>
+      <div class="contact__inner">
+        <div class="contact__side">
+          <span class="sec__no mono">§ 06</span>
+          <h2 class="contact__title">새 현장을<br>함께 <span>시작할까요?</span></h2>
+          <p>의뢰서를 남겨주시면 담당 엔지니어가 영업일 기준 1일 이내에 연락드립니다.</p>
+          <dl class="contact__info mono">
+            <div><dt>TEL</dt><dd><a href="tel:000-0000-0000">000-0000-0000</a></dd></div>
+            <div><dt>MAIL</dt><dd><a href="mailto:info@example.com">info@example.com</a></dd></div>
+            <div><dt>ADDR</dt><dd>주소를 입력해 주세요</dd></div>
+            <div><dt>HOURS</dt><dd>평일 09:00 – 18:00</dd></div>
+          </dl>
+        </div>
+        <form class="order" id="form" novalidate>
+          <div class="order__head mono">
+            <span>작업 의뢰서 / WORK REQUEST</span>
+            <span>NO. WR-<span id="orderNo">2026-0000</span></span>
+          </div>
+          <label class="field"><span class="mono">01 성함 / 회사명</span><input name="name" required autocomplete="name"></label>
+          <label class="field"><span class="mono">02 연락처</span><input name="phone" type="tel" required autocomplete="tel"></label>
+          <fieldset class="field field--choice">
+            <legend class="mono">03 공사 분야</legend>
+            <label><input type="radio" name="type" value="토목공사" checked><span>토목</span></label>
+            <label><input type="radio" name="type" value="건축공사"><span>건축</span></label>
+            <label><input type="radio" name="type" value="플랜트"><span>플랜트</span></label>
+            <label><input type="radio" name="type" value="기타"><span>기타</span></label>
+          </fieldset>
+          <label class="field"><span class="mono">04 공사 개요</span><textarea name="message" rows="4" required placeholder="위치, 규모, 희망 일정 등"></textarea></label>
+          <label class="agree"><input type="checkbox" name="agree" required><span>개인정보 수집 및 이용에 동의합니다.</span></label>
+          <div class="order__foot">
+            <p class="form__msg mono" id="formMsg" role="status"></p>
+            <button class="btn btn--yellow" type="submit">의뢰서 제출 <span>→</span></button>
+          </div>
+          <div class="stamp mono" aria-hidden="true">접수<br>대기</div>
+        </form>
+      </div>
+    </section>
+  </main>
 
   <footer class="footer">
-    <div class="container footer__inner">
-      <div class="logo logo--footer"><img src="/img/logo.svg" alt="" width="36" height="36"><span class="logo__text"><strong>우리산업개발</strong><small>WOORI INDUSTRIAL DEV.</small></span></div>
-      <p>대표자 : 000 · 사업자등록번호 : 000-00-00000<br>주소 : 주소를 입력해 주세요 · TEL 000-0000-0000 · info@example.com</p>
-      <p class="footer__copy">© <span id="year">2026</span> 우리산업개발. All rights reserved.</p>
+    <div class="footer__word" aria-hidden="true">WOORI</div>
+    <div class="footer__bottom mono">
+      <p>우리산업개발 · 대표자 000 · 사업자등록번호 000-00-00000 · 주소를 입력해 주세요</p>
+      <p>© <span id="year">2026</span> WOORI INDUSTRIAL DEVELOPMENT</p>
+      <a href="#top">TOP ↑</a>
     </div>
   </footer>
 
-  <a href="#top" class="totop" id="totop" aria-label="맨 위로">↑</a>
   <script src="/js/main.js" defer></script>
 </body>
 </html>

@@ -1,109 +1,167 @@
 (() => {
-  document.documentElement.classList.remove('no-js');
-  const header = document.querySelector('.header');
-  const nav = document.getElementById('nav');
-  const burger = document.getElementById('burger');
-  const totop = document.getElementById('totop');
+  const root = document.documentElement;
+  root.classList.remove('no-js');
+  requestAnimationFrame(() => setTimeout(() => root.classList.add('is-loaded'), 60));
 
-  // Header background + back-to-top button on scroll
-  const onScroll = () => {
-    const y = window.scrollY;
-    header.classList.toggle('is-solid', y > 40);
-    totop.classList.toggle('is-show', y > 600);
-  };
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const header = $('.header');
+  const nav = $('#nav');
+  const burger = $('#burger');
+
+  // Live KST clock in the top bar
+  const clock = $('#clock');
+  const fmt = new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+  const tickClock = () => { clock.textContent = fmt.format(new Date()); };
+  tickClock();
+  setInterval(tickClock, 1000);
+
+  // Compact header after scrolling
+  const onScroll = () => header.classList.toggle('is-compact', window.scrollY > 80);
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
   // Mobile menu
   const setMenu = (open) => {
     nav.classList.toggle('is-open', open);
-    header.classList.toggle('menu-open', open);
     burger.setAttribute('aria-expanded', String(open));
     burger.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
   };
   burger.addEventListener('click', () => setMenu(!nav.classList.contains('is-open')));
-  nav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+  $$('a', nav).forEach((a) => a.addEventListener('click', () => setMenu(false)));
 
-  // Reveal on scroll (staggered within each parent)
-  const reveals = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (!e.isIntersecting) return;
-        const siblings = [...e.target.parentElement.children].filter((el) => el.classList.contains('reveal'));
-        e.target.style.transitionDelay = `${Math.min(siblings.indexOf(e.target), 5) * 90}ms`;
-        e.target.classList.add('is-in');
-        io.unobserve(e.target);
-      });
-    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
-    reveals.forEach((el) => io.observe(el));
-  } else {
-    reveals.forEach((el) => el.classList.add('is-in'));
+  // Crosshair cursor with coordinate readout
+  const cursor = $('.cursor');
+  if (cursor && matchMedia('(pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const cx = $('.cursor__x', cursor), cy = $('.cursor__y', cursor), label = $('.cursor__label', cursor);
+    const pad = (n) => String(Math.round(n)).padStart(4, '0');
+    window.addEventListener('pointermove', (e) => {
+      cursor.classList.add('is-on');
+      cx.style.transform = `translateY(${e.clientY}px)`;
+      cy.style.transform = `translateX(${e.clientX}px)`;
+      label.style.transform = `translate(${e.clientX + 12}px, ${e.clientY + 12}px)`;
+      label.textContent = `X ${pad(e.pageX)} · Y ${pad(e.pageY)}`;
+    }, { passive: true });
+    document.addEventListener('pointerleave', () => cursor.classList.remove('is-on'));
   }
 
+  // Reveal on scroll (staggered among siblings)
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      const sibs = [...e.target.parentElement.children].filter((el) => el.classList.contains('reveal'));
+      e.target.style.transitionDelay = `${Math.min(sibs.indexOf(e.target), 5) * 90}ms`;
+      e.target.classList.add('is-in');
+      io.unobserve(e.target);
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+  $$('.reveal').forEach((el) => io.observe(el));
+
+  // Gantt bars grow when visible
+  const gantt = $('#gantt');
+  new IntersectionObserver(([e], obs) => {
+    if (e.isIntersecting) { gantt.classList.add('is-in'); obs.disconnect(); }
+  }, { threshold: 0.35 }).observe(gantt);
+
   // Count-up numbers
-  const counters = document.querySelectorAll('[data-count]');
   const countUp = (el) => {
-    const target = +el.dataset.count;
-    const start = performance.now();
-    const dur = 1800;
-    const tick = (now) => {
+    const target = +el.dataset.count, start = performance.now(), dur = 1800;
+    const step = (now) => {
       const p = Math.min((now - start) / dur, 1);
-      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))).toLocaleString('ko-KR');
-      if (p < 1) requestAnimationFrame(tick);
+      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 4))).toLocaleString('ko-KR');
+      if (p < 1) requestAnimationFrame(step);
     };
-    requestAnimationFrame(tick);
+    requestAnimationFrame(step);
   };
   const cio = new IntersectionObserver((entries) => {
     entries.forEach((e) => { if (e.isIntersecting) { countUp(e.target); cio.unobserve(e.target); } });
   }, { threshold: 0.6 });
-  counters.forEach((el) => cio.observe(el));
+  $$('[data-count]').forEach((el) => cio.observe(el));
 
-  // Active nav link by section
-  const links = [...nav.querySelectorAll('a[href^="#"]')];
+  // Current section in nav
+  const links = $$('a[href^="#"]', nav);
   const sio = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
-      if (!e.isIntersecting) return;
-      links.forEach((a) => a.classList.toggle('is-current', a.getAttribute('href') === `#${e.target.id}`));
+      if (e.isIntersecting) links.forEach((a) => a.classList.toggle('is-current', a.getAttribute('href') === `#${e.target.id}`));
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
-  document.querySelectorAll('section[id]').forEach((s) => sio.observe(s));
+  $$('section[id]').forEach((s) => sio.observe(s));
 
-  // Project filter
-  const filterBtns = document.querySelectorAll('.filters button');
-  const items = document.querySelectorAll('.pj__item');
-  filterBtns.forEach((btn) => btn.addEventListener('click', () => {
-    filterBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
-    const f = btn.dataset.filter;
-    items.forEach((it) => {
-      it.classList.toggle('is-hidden', f !== 'all' && it.dataset.cat !== f);
-      it.classList.add('is-in');
+  // Business accordion (one open at a time)
+  const rows = $$('.row');
+  rows.forEach((row) => $('.row__head', row).addEventListener('click', () => {
+    const open = !row.classList.contains('is-open');
+    rows.forEach((r) => {
+      const on = r === row && open;
+      r.classList.toggle('is-open', on);
+      $('.row__head', r).setAttribute('aria-expanded', String(on));
     });
   }));
 
-  // Contact form: validate, then open the user's mail client (no backend yet)
-  const form = document.getElementById('form');
-  const msg = document.getElementById('formMsg');
+  // Project strip: arrows, drag-to-scroll, progress, filter
+  const strip = $('#strip');
+  const bar = $('#stripBar');
+  const updateBar = () => {
+    const max = strip.scrollWidth - strip.clientWidth;
+    const view = strip.clientWidth / strip.scrollWidth;
+    bar.style.width = `${Math.max(view, max > 0 ? view + (1 - view) * (strip.scrollLeft / max) : 1) * 100}%`;
+  };
+  strip.addEventListener('scroll', updateBar, { passive: true });
+  window.addEventListener('resize', updateBar);
+  updateBar();
+  $$('.arrow').forEach((b) => b.addEventListener('click', () => {
+    const card = $('.card:not(.is-hidden)', strip);
+    strip.scrollBy({ left: (card ? card.offsetWidth + 22 : 400) * +b.dataset.dir, behavior: 'smooth' });
+  }));
+  let drag = null;
+  strip.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    drag = { x: e.clientX, left: strip.scrollLeft, moved: false };
+  });
+  window.addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x;
+    if (Math.abs(dx) > 4) { drag.moved = true; strip.classList.add('is-drag'); }
+    strip.scrollLeft = drag.left - dx;
+  });
+  window.addEventListener('pointerup', () => { drag = null; strip.classList.remove('is-drag'); });
+
+  $$('.filters button').forEach((btn) => btn.addEventListener('click', () => {
+    $$('.filters button').forEach((b) => b.classList.toggle('is-active', b === btn));
+    const f = btn.dataset.filter;
+    $$('.card', strip).forEach((c) => c.classList.toggle('is-hidden', f !== 'all' && c.dataset.cat !== f));
+    strip.scrollTo({ left: 0 });
+    updateBar();
+  }));
+
+  // Work-order form: validate, stamp, then open the mail client (no backend yet)
+  const form = $('#form');
+  const msg = $('#formMsg');
+  const stamp = $('.stamp', form);
+  const now = new Date();
+  $('#orderNo').textContent = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}`;
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     let ok = true;
-    form.querySelectorAll('[required]').forEach((f) => {
+    $$('[required]', form).forEach((f) => {
       const bad = f.type === 'checkbox' ? !f.checked : !f.value.trim();
-      f.classList.toggle('is-invalid', bad);
+      f.closest('.field, .agree').classList.toggle('is-invalid', bad);
       if (bad) ok = false;
     });
     if (!ok) {
-      msg.className = 'form__msg err';
-      msg.textContent = '필수 항목을 입력하고 개인정보 수집에 동의해 주세요.';
+      msg.className = 'form__msg mono err';
+      msg.textContent = '※ 필수 항목을 기입하고 개인정보 수집에 동의해 주세요.';
       return;
     }
     const d = new FormData(form);
-    const body = `성함/회사명: ${d.get('name')}\n연락처: ${d.get('phone')}\n문의 분야: ${d.get('type')}\n\n${d.get('message')}`;
-    window.location.href = `mailto:info@example.com?subject=${encodeURIComponent(`[홈페이지 문의] ${d.get('type')}`)}&body=${encodeURIComponent(body)}`;
-    msg.className = 'form__msg ok';
-    msg.textContent = '메일 앱이 열립니다. 전송을 완료해 주세요. 감사합니다!';
+    const body = `성함/회사명: ${d.get('name')}\n연락처: ${d.get('phone')}\n공사 분야: ${d.get('type')}\n\n${d.get('message')}`;
+    stamp.innerHTML = '접수<br>완료';
+    stamp.classList.add('is-done');
+    msg.className = 'form__msg mono';
+    msg.textContent = '메일 앱이 열립니다. 전송을 완료해 주세요.';
+    window.location.href = `mailto:info@example.com?subject=${encodeURIComponent(`[작업 의뢰] ${d.get('type')}`)}&body=${encodeURIComponent(body)}`;
     form.reset();
   });
 
-  document.getElementById('year').textContent = new Date().getFullYear();
+  $('#year').textContent = new Date().getFullYear();
 })();
