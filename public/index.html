@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>우리산업개발</title>
+  <meta name="description" content="우리산업개발 공식 홈페이지 (테스트)">
+  <style>
+    :root { --primary: #1e3a5f; --accent: #e8a33d; --bg: #f7f8fa; --text: #222; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif; color: var(--text); background: var(--bg); line-height: 1.6; }
+    header { background: var(--primary); color: #fff; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    header h1 { font-size: 1.3rem; }
+    nav a { color: #fff; text-decoration: none; margin-left: 16px; font-size: .95rem; }
+    .hero { background: linear-gradient(135deg, var(--primary), #2f5d8a); color: #fff; text-align: center; padding: 80px 20px; }
+    .hero h2 { font-size: 2rem; margin-bottom: 12px; }
+    .hero p { opacity: .9; }
+    section { max-width: 960px; margin: 0 auto; padding: 48px 20px; }
+    section h3 { color: var(--primary); margin-bottom: 20px; border-left: 4px solid var(--accent); padding-left: 10px; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .card { background: #fff; border-radius: 8px; padding: 20px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+    .card h4 { margin-bottom: 6px; }
+    footer { background: #111; color: #aaa; text-align: center; padding: 24px 20px; font-size: .85rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>우리산업개발</h1>
+    <nav><a href="#about">회사소개</a><a href="#business">사업분야</a><a href="#contact">문의</a></nav>
+  </header>
+
+  <div class="hero">
+    <h2>신뢰로 짓고, 기술로 완성합니다</h2>
+    <p>우리산업개발 홈페이지 테스트 배포 페이지입니다.</p>
+  </div>
+
+  <section id="about">
+    <h3>회사소개</h3>
+    <p>우리산업개발은 토목·건축·플랜트 분야에서 고객과 함께 성장하는 기업입니다.</p>
+  </section>
+
+  <section id="business">
+    <h3>사업분야</h3>
+    <div class="cards">
+      <div class="card"><h4>토목공사</h4><p>도로, 교량, 단지 조성 등 기반시설 시공</p></div>
+      <div class="card"><h4>건축공사</h4><p>공장, 물류센터, 근린생활시설 시공</p></div>
+      <div class="card"><h4>플랜트</h4><p>산업설비 설치 및 유지보수</p></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h3>문의</h3>
+    <p>전화: 000-0000-0000 · 이메일: info@example.com</p>
+  </section>
+
+  <footer>© 2026 우리산업개발. All rights reserved.</footer>
+</body>
+</html>
