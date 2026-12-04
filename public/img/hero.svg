@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b1a33"/>
+      <stop offset=".45" stop-color="#1f3b63"/>
+      <stop offset=".72" stop-color="#b8674a"/>
+      <stop offset=".86" stop-color="#f0a04b"/>
+      <stop offset="1" stop-color="#f7c873"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="1380" cy="830" r="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff3c4" stop-opacity="1"/>
+      <stop offset=".12" stop-color="#ffd27a" stop-opacity=".9"/>
+      <stop offset=".45" stop-color="#f29a46" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#f29a46" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="far" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6b5a7a"/><stop offset="1" stop-color="#8a6a72"/>
+    </linearGradient>
+    <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2f3550"/><stop offset="1" stop-color="#3b3a52"/>
+    </linearGradient>
+    <linearGradient id="near" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#121a2c"/><stop offset="1" stop-color="#0a0f1c"/>
+    </linearGradient>
+    <pattern id="win" width="22" height="26" patternUnits="userSpaceOnUse">
+      <rect x="5" y="6" width="10" height="12" fill="#ffd58a" opacity=".55"/>
+    </pattern>
+    <pattern id="win2" width="22" height="26" patternUnits="userSpaceOnUse">
+      <rect x="5" y="6" width="10" height="12" fill="#ffcf7a" opacity=".18"/>
+    </pattern>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#sky)"/>
+  <rect width="1920" height="1080" fill="url(#sun)"/>
+  <g fill="#fff" opacity=".7">
+    <circle cx="140" cy="90" r="1.4"/><circle cx="380" cy="160" r="1"/><circle cx="620" cy="70" r="1.3"/>
+    <circle cx="860" cy="140" r="1"/><circle cx="1100" cy="60" r="1.5"/><circle cx="1320" cy="120" r="1"/>
+    <circle cx="1560" cy="80" r="1.2"/><circle cx="1780" cy="150" r="1"/><circle cx="250" cy="230" r=".9"/>
+    <circle cx="990" cy="210" r=".9"/><circle cx="1700" cy="240" r=".9"/><circle cx="500" cy="300" r=".8"/>
+  </g>
+  <!-- far skyline -->
+  <path fill="url(#far)" opacity=".75" d="M0 820 V700 h60 v-40 h50 v60 h40 v-120 h70 v120 h30 v-80 h60 v60 h50 v-150 h40 v-30 h30 v180 h60 v-70 h70 v90 h40 v-200 h90 v200 h50 v-110 h60 v80 h40 v-60 h70 v120 h50 v-170 h40 v-40 h40 v210 h70 v-90 h60 v70 h50 v-140 h80 v140 h40 v-60 h60 v-80 h50 v170 h70 v-110 h60 v90 h40 v-180 h70 v190 h60 v-70 h50 V820 Z"/>
+  <!-- mid skyline -->
+  <g fill="url(#mid)">
+    <path d="M0 880 V760 h90 v-60 h80 v180 Z"/>
+    <rect x="200" y="640" width="110" height="260"/>
+    <rect x="320" y="700" width="80" height="200"/>
+    <path d="M420 900 V560 l60 -40 l60 40 V900 Z"/>
+    <rect x="560" y="680" width="120" height="220"/>
+    <rect x="1500" y="620" width="120" height="280"/>
+    <rect x="1630" y="700" width="90" height="200"/>
+    <path d="M1730 900 V590 h70 v-40 h20 v40 h60 v310 Z"/>
+  </g>
+  <g fill="url(#win2)">
+    <rect x="210" y="660" width="90" height="230"/><rect x="570" y="700" width="100" height="190"/>
+    <rect x="1510" y="640" width="100" height="250"/><rect x="1740" y="610" width="120" height="280"/>
+  </g>
+  <!-- building under construction (center) -->
+  <g>
+    <rect x="760" y="430" width="300" height="500" fill="#16203a"/>
+    <rect x="770" y="560" width="280" height="360" fill="url(#win)"/>
+    <g stroke="#2b3a5c" stroke-width="6" fill="none">
+      <path d="M760 430 V930 M860 430 V930 M960 430 V930 M1060 430 V930"/>
+      <path d="M760 430 H1060 M760 500 H1060 M760 560 H1060"/>
+    </g>
+    <!-- open steel frame on top -->
+    <g stroke="#e8a33d" stroke-width="5" fill="none" opacity=".95">
+      <path d="M760 430 V300 M860 430 V300 M960 430 V300 M1060 430 V300"/>
+      <path d="M760 300 H1060 M760 365 H1060"/>
+      <path d="M760 365 L860 300 M860 365 L960 300 M960 365 L1060 300 M760 430 L860 365 M860 430 L960 365 M960 430 L1060 365"/>
+    </g>
+  </g>
+  <!-- tower crane 1 -->
+  <g stroke="#f2b544" fill="none" stroke-width="4">
+    <path d="M1150 930 V170 M1180 930 V170"/>
+    <path d="M1150 930 L1180 900 L1150 870 L1180 840 L1150 810 L1180 780 L1150 750 L1180 720 L1150 690 L1180 660 L1150 630 L1180 600 L1150 570 L1180 540 L1150 510 L1180 480 L1150 450 L1180 420 L1150 390 L1180 360 L1150 330 L1180 300 L1150 270 L1180 240 L1150 210 L1180 180" stroke-width="2.5"/>
+    <path d="M820 170 H1520 M820 200 H1520" />
+    <path d="M820 200 L850 170 L880 200 L910 170 L940 200 L970 170 L1000 200 L1030 170 L1060 200 L1090 170 L1120 200 L1150 170 M1180 170 L1210 200 L1240 170 L1270 200 L1300 170 L1330 200 L1360 170 L1390 200 L1420 170 L1450 200 L1480 170 L1510 200" stroke-width="2"/>
+    <path d="M1165 90 V170 M1165 90 L880 170 M1165 90 L1460 170" stroke-width="2.5"/>
+    <path d="M960 200 V410" stroke-width="1.6"/>
+  </g>
+  <rect x="1150" y="150" width="45" height="38" fill="#f2b544"/>
+  <rect x="1180" y="170" width="70" height="40" fill="#2a2f3d"/>
+  <rect x="1440" y="200" width="70" height="46" fill="#3a3f4d"/>
+  <rect x="940" y="410" width="40" height="14" fill="#c98a2e"/>
+  <rect x="920" y="424" width="80" height="22" fill="#5a4630"/>
+  <circle cx="1165" cy="88" r="5" fill="#ff4b3a"/>
+  <!-- tower crane 2 (far) -->
+  <g stroke="#c9934a" fill="none" stroke-width="3" opacity=".75">
+    <path d="M430 900 V300 M450 900 V300"/>
+    <path d="M430 900 L450 880 L430 860 L450 840 L430 820 L450 800 L430 780 L450 760 L430 740 L450 720 L430 700 L450 680 L430 660 L450 640 L430 620 L450 600 L430 580 L450 560 L430 540 L450 520 L430 500 L450 480 L430 460 L450 440 L430 420 L450 400 L430 380 L450 360 L430 340 L450 320" stroke-width="1.6"/>
+    <path d="M250 300 H700 M250 318 H700"/>
+    <path d="M440 240 V300 M440 240 L300 300 M440 240 L640 300" stroke-width="1.8"/>
+    <path d="M620 318 V520" stroke-width="1.2"/>
+  </g>
+  <circle cx="440" cy="238" r="4" fill="#ff4b3a" opacity=".9"/>
+  <!-- foreground -->
+  <path fill="url(#near)" d="M0 1080 V900 h140 v-50 h120 v40 h200 v-30 h180 v50 h260 v-20 h300 v30 h200 v-60 h150 v40 h200 v-30 h170 V1080 Z"/>
+  <g fill="#ffcf7a" opacity=".35">
+    <rect x="160" y="870" width="14" height="10"/><rect x="200" y="870" width="14" height="10"/>
+    <rect x="1440" y="860" width="14" height="10"/><rect x="1480" y="860" width="14" height="10"/><rect x="1520" y="860" width="14" height="10"/>
+  </g>
+</svg>

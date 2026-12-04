@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="s" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5d8fc4"/><stop offset=".55" stop-color="#a9c8e2"/><stop offset="1" stop-color="#e9d9b8"/>
+    </linearGradient>
+    <linearGradient id="w" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3c6d93"/><stop offset="1" stop-color="#1c3c58"/>
+    </linearGradient>
+    <linearGradient id="m" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6f8fa6"/><stop offset="1" stop-color="#8ba5b5"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#s)"/>
+  <circle cx="1240" cy="260" r="70" fill="#fff6dc" opacity=".85"/>
+  <path fill="url(#m)" opacity=".7" d="M0 640 L160 520 L300 590 L470 470 L640 580 L820 500 L1000 600 L1180 480 L1360 570 L1600 500 V700 H0 Z"/>
+  <path fill="#5d7f78" d="M0 700 L200 640 L420 690 L700 650 L980 700 L1260 650 L1600 690 V740 H0 Z"/>
+  <rect y="720" width="1600" height="280" fill="url(#w)"/>
+  <g stroke="#ffffff" stroke-opacity=".18" stroke-width="2">
+    <path d="M80 780 h120 M400 820 h180 M900 800 h140 M1200 860 h200 M200 900 h160 M700 930 h220"/>
+  </g>
+  <!-- cable-stayed bridge -->
+  <g fill="#e9eef3">
+    <rect x="0" y="640" width="1600" height="22"/>
+    <rect x="0" y="662" width="1600" height="8" fill="#9fb0bf"/>
+    <path d="M440 640 L455 260 L485 260 L500 640 Z"/>
+    <path d="M1100 640 L1115 260 L1145 260 L1160 640 Z"/>
+    <rect x="440" y="670" width="60" height="120" fill="#c7d2db"/>
+    <rect x="1100" y="670" width="60" height="120" fill="#c7d2db"/>
+  </g>
+  <g stroke="#f4f7fa" stroke-width="2.2" opacity=".95">
+    <path d="M470 290 L120 640 M470 320 L190 640 M470 350 L260 640 M470 380 L330 640 M470 410 L390 640"/>
+    <path d="M470 290 L800 640 M470 320 L740 640 M470 350 L680 640 M470 380 L620 640 M470 410 L560 640"/>
+    <path d="M1130 290 L800 640 M1130 320 L860 640 M1130 350 L920 640 M1130 380 L980 640 M1130 410 L1040 640"/>
+    <path d="M1130 290 L1480 640 M1130 320 L1420 640 M1130 350 L1360 640 M1130 380 L1300 640 M1130 410 L1220 640"/>
+  </g>
+  <g fill="#e8a33d"><rect x="300" y="626" width="40" height="14" rx="3"/><rect x="980" y="626" width="46" height="14" rx="3" fill="#c9372c"/></g>
+  <g fill="#ffffff" opacity=".25"><rect x="0" y="790" width="1600" height="3"/></g>
+</svg>
