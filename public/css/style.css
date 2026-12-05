@@ -256,7 +256,7 @@ main, .footer, .header { position: relative; z-index: 1; }
 
 /* Contact / work order */
 .contact { background: var(--ink); color: var(--paper); margin-top: clamp(100px, 13vw, 170px); position: relative; }
-.hazard { height: 22px; background: repeating-linear-gradient(-45deg, var(--yellow) 0 18px, var(--ink) 18px 36px); }
+.hazard { width: 66.667%; margin: 0 auto; height: 22px; background: repeating-linear-gradient(-45deg, var(--yellow) 0 18px, var(--ink) 18px 36px); }
 .contact__inner { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(40px, 6vw, 90px); padding: clamp(80px, 10vw, 130px) var(--pad); }
 .contact .sec__no { color: var(--yellow); }
 .contact__title { font-size: clamp(2.8rem, 6vw, 5.6rem); font-weight: 900; letter-spacing: -.06em; line-height: 1.02; margin: 20px 0 26px; }

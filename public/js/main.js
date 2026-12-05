@@ -163,5 +163,12 @@
     form.reset();
   });
 
+  // #top points at the sticky header, which is always "in view", so scroll explicitly
+  $$('a[href="#top"]').forEach((a) => a.addEventListener('click', (e) => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    history.replaceState(null, '', location.pathname + location.search);
+  }));
+
   $('#year').textContent = new Date().getFullYear();
 })();
