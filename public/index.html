@@ -7,9 +7,10 @@
   <meta name="description" content="헉스산업개발은 토목·건축·플랜트 분야에서 안전과 품질을 최우선으로 시공하는 종합 건설기업입니다.">
   <meta property="og:title" content="헉스산업개발">
   <meta property="og:description" content="짓는다, 오래도록. 토목 · 건축 · 플랜트 전문 건설기업">
-  <meta property="og:image" content="/img/hero.svg">
+  <meta property="og:image" content="/img/hero-photo.jpg">
   <meta name="theme-color" content="#111111">
   <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+  <link rel="preload" href="/img/hero-photo.jpg" as="image">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -46,29 +47,30 @@
 
   <main>
     <!-- Hero -->
-    <section class="hero">
-      <div class="hero__meta mono">
-        <span>DWG. NO. WR-A001</span><span>SCALE 1 : 1</span><span>REV. 2026</span>
-      </div>
-      <h1 class="hero__title">
-        <span class="line"><span>짓는다,</span></span>
-        <span class="line"><span>오래도록<b>.</b></span></span>
-      </h1>
-      <div class="hero__row">
-        <p class="hero__lead">도로와 교량, 공장과 물류센터, 그리고 산업 플랜트까지.<br>헉스산업개발은 <mark>안전을 먼저 설계하고</mark> 기준보다 단단하게 시공합니다.</p>
-        <div class="hero__actions">
-          <a href="#contact" class="btn btn--ink">견적 의뢰서 작성 <span>→</span></a>
-          <a href="#business" class="btn btn--line">사업분야</a>
+    <section class="hero" id="hero">
+      <div class="hero__blur" aria-hidden="true"><div style="background-image:url('/img/hero-blur.jpg')"></div></div>
+      <div class="hero__inner">
+        <div class="hero__meta mono">
+          <span>DWG. NO. HK-A001</span><span>SCALE 1 : 1</span><span>REV. 2026</span><span class="hide-md">FIG. 01 — 도심 복합시설 신축 현장 · 골조 공정 72%</span><span class="hero__meta-r"><b class="live"></b>LIVE SITE VIEW</span>
+        </div>
+        <figure class="frame hero__frame" id="heroFrame">
+          <span class="crop crop--tl"></span><span class="crop crop--tr"></span><span class="crop crop--bl"></span><span class="crop crop--br"></span>
+          <div class="dim dim--top mono"><span>W 1,376</span></div>
+          <div class="dim dim--side mono"><span>H 768</span></div>
+          <div class="hero__img"><img src="/img/hero-photo.jpg" alt="고층 건물 골조 공사 현장에서 안전모를 쓴 엔지니어 두 명이 현장을 점검하는 모습" width="1376" height="768" fetchpriority="high"></div>
+          <div class="tag mono">SITE<br><b>25-014</b></div>
+        </figure>
+        <h1 class="hero__title">
+          <span class="line"><span>짓는다, 오래도록<b>.</b></span></span>
+        </h1>
+        <div class="hero__row">
+          <p class="hero__lead">도로와 교량, 공장과 물류센터, 그리고 산업 플랜트까지.<br>헉스산업개발은 <mark>안전을 먼저 설계하고</mark> 기준보다 단단하게 시공합니다.</p>
+          <div class="hero__actions">
+            <a href="#contact" class="btn btn--yellow">견적 의뢰서 작성 <span>→</span></a>
+            <a href="#business" class="btn btn--glass">사업분야</a>
+          </div>
         </div>
       </div>
-      <figure class="frame hero__frame">
-        <span class="crop crop--tl"></span><span class="crop crop--tr"></span><span class="crop crop--bl"></span><span class="crop crop--br"></span>
-        <div class="dim dim--top mono"><span>W 1,920</span></div>
-        <div class="dim dim--side mono"><span>H 1,080</span></div>
-        <div class="hero__img"><div style="background-image:url('/img/hero.svg')"></div></div>
-        <figcaption class="mono">FIG. 01 — 도심 복합시설 신축 현장 · 골조 공정 72%</figcaption>
-        <div class="tag mono">SITE<br><b>25-014</b></div>
-      </figure>
       <p class="hero__vertical mono">SINCE 2001 — CIVIL / ARCHITECTURE / PLANT</p>
     </section>
 

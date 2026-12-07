@@ -45,6 +45,26 @@
     document.addEventListener('pointerleave', () => cursor.classList.remove('is-on'));
   }
 
+  // Hero parallax: framed photo tilts toward the pointer, blurred backdrop drifts the other way
+  const hero = $('#hero');
+  const frame = $('#heroFrame');
+  const blur = $('.hero__blur div', hero);
+  if (matchMedia('(pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    hero.addEventListener('pointermove', (e) => {
+      const r = hero.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      frame.style.setProperty('--ry', `${x * 5}deg`);
+      frame.style.setProperty('--rx', `${y * -4}deg`);
+      blur.style.setProperty('--bx', `${x * -30}px`);
+      blur.style.setProperty('--by', `${y * -20}px`);
+    });
+    hero.addEventListener('pointerleave', () => {
+      ['--rx', '--ry'].forEach((v) => frame.style.setProperty(v, '0deg'));
+      ['--bx', '--by'].forEach((v) => blur.style.setProperty(v, '0px'));
+    });
+  }
+
   // Reveal on scroll (staggered among siblings)
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
